@@ -1,0 +1,226 @@
+{% extends 'navigation.html' %}
+{% load static %}
+{% block body %}
+
+{% if terror %}
+<script>
+    alert('This bidding was not active at that time');
+    window.location = "{% url 'view_auction' 0 %}";
+</script>
+{% endif %}
+
+<style>
+    body {
+        background-color: #f4f4f4;
+    }
+
+    .winner-wrapper {
+        min-height: calc(100vh - 120px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 3rem 1rem;
+    }
+
+    .winner-card {
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(16px);
+        border-radius: 18px;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+        overflow: hidden;
+        max-width: 900px;
+        width: 100%;
+    }
+
+    .winner-header {
+        position: relative;
+        height: 140px;
+        overflow: hidden;
+    }
+
+    .winner-header img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(0.9);
+    }
+
+    .winner-badge {
+        position: absolute;
+        bottom: 12px;
+        left: 24px;
+        background: linear-gradient(135deg, #1d2671, #c33764);
+        color: #fff;
+        padding: 0.4rem 0.9rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .winner-badge i {
+        font-size: 0.95rem;
+    }
+
+    .winner-body {
+        padding: 1.8rem 2rem 2.2rem;
+        background: linear-gradient(135deg, #1d2671 0%, #c33764 60%, #ffefba 100%);
+        color: #fff;
+    }
+
+    .winner-body-inner {
+        background: rgba(0, 0, 0, 0.18);
+        border-radius: 14px;
+        padding: 1.5rem 1.3rem;
+    }
+
+    .winner-avatar-wrapper {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .winner-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 4px solid #ffeb3b;
+        object-fit: cover;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .winner-name {
+        margin-top: 0.75rem;
+        font-size: 1.2rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+
+    .winner-details-label {
+        font-weight: 600;
+        color: #ffeb3b;
+        font-size: 0.95rem;
+    }
+
+    .winner-details-value {
+        font-weight: 500;
+        color: #fdfdfd;
+        font-size: 0.95rem;
+    }
+
+    .winner-details-row {
+        margin-bottom: 0.7rem;
+    }
+
+    .price-highlight {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #ffeb3b;
+    }
+
+    .price-label {
+        opacity: 0.9;
+    }
+
+    .price-value {
+        font-size: 1.1rem;
+    }
+
+    @media (max-width: 768px) {
+        .winner-body {
+            padding: 1.5rem 1.2rem 2rem;
+        }
+        .winner-body-inner {
+            padding: 1.3rem 1rem;
+        }
+        .winner-avatar {
+            width: 100px;
+            height: 100px;
+        }
+    }
+</style>
+
+<div class="winner-wrapper">
+    <div class="winner-card">
+        <!-- Header Banner -->
+        <div class="winner-header">
+            <img src="{% static 'images/source.gif' %}" alt="Auction Banner">
+            <div class="winner-badge">
+                <i class="fas fa-gavel"></i>
+                Bid Summary
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="winner-body">
+            <div class="winner-body-inner">
+                <div class="row g-4">
+                    <!-- Left: Avatar -->
+                    <div class="col-md-3 winner-avatar-wrapper">
+                        <img src="{{ pro.user.image.url }}" alt="Bidder Photo" class="winner-avatar">
+                        <div class="winner-name">
+                            {{ pro.user.user.first_name }} {{ pro.user.user.last_name }}
+                        </div>
+                    </div>
+
+                    <!-- Right: Details -->
+                    <div class="col-md-9">
+                        <div class="row winner-details-row">
+                            <div class="col-5 winner-details-label">
+                                <i class="fas fa-user me-1"></i> Bidder Name:
+                            </div>
+                            <div class="col-7 winner-details-value">
+                                {{ pro.user.user.first_name }} {{ pro.user.user.last_name }}
+                            </div>
+                        </div>
+
+                        <div class="row winner-details-row">
+                            <div class="col-5 winner-details-label">
+                                <i class="fas fa-phone me-1"></i> Phone:
+                            </div>
+                            <div class="col-7 winner-details-value">
+                                {{ pro.user.contact }}
+                            </div>
+                        </div>
+
+                        <div class="row winner-details-row">
+                            <div class="col-5 winner-details-label">
+                                <i class="fas fa-envelope me-1"></i> Email:
+                            </div>
+                            <div class="col-7 winner-details-value">
+                                {{ pro.user.user.email }}
+                            </div>
+                        </div>
+
+                        <div class="row winner-details-row">
+                            <div class="col-5 winner-details-label price-label">
+                                <i class="fas fa-tag me-1"></i> Your Offer Price:
+                            </div>
+                            <div class="col-7 winner-details-value price-value">
+                                <span class="price-highlight">Rs. {{ pro.new_price }}.00 /-</span>
+                            </div>
+                        </div>
+
+                        <div class="row winner-details-row">
+                            <div class="col-5 winner-details-label">
+                                <i class="fas fa-balance-scale me-1"></i> Starting Price:
+                            </div>
+                            <div class="col-7 winner-details-value">
+                                Rs. {{ pro.aucted_product.product.min_price }}.00 /-
+                            </div>
+                        </div>
+
+                        <div class="mt-3 text-end" style="font-size: 0.85rem; opacity: 0.85;">
+                            * Please contact the seller to complete payment and delivery.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+</div>
+
+{% endblock %}

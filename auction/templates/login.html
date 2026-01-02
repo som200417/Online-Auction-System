@@ -1,0 +1,201 @@
+{% extends 'navigation.html' %}
+{% block body %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+/* Your complete beautiful CSS */
+body {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.login-glass {
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+.login-brand {
+    background: linear-gradient(160deg, #1f2a6b, #2b3a8f);
+    color: white;
+    padding: 50px;
+}
+
+.login-brand h1 { color: #f5c542; font-weight: 800; }
+.login-brand p { font-size: 15px; opacity: 0.9; }
+
+.login-form { padding: 50px; }
+.login-form h2 { color: #1f2a6b; font-weight: 700; }
+
+.form-group {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 45px 12px 15px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: all 0.3s ease;
+    background: rgba(255,255,255,0.8);
+}
+
+.form-group input:focus {
+    border-color: #1f2a6b;
+    box-shadow: 0 0 0 0.2rem rgba(31, 42, 107, 0.25);
+}
+
+.form-group label {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    color: #777;
+    background: white;
+    padding: 0 5px;
+    transform: translateY(-50%);
+    transition: 0.3s;
+    pointer-events: none;
+}
+
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label {
+    top: -8px;
+    font-size: 12px;
+    color: #1f2a6b;
+}
+
+.form-group i {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #1f2a6b;
+    font-size: 16px;
+    z-index: 10;
+}
+
+.btn-login {
+    width: 100%;
+    background: linear-gradient(135deg, #f5c542, #e0b533);
+    border: none;
+    padding: 15px;
+    border-radius: 30px;
+    font-weight: 700;
+    color: #1f2a6b;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.register-link {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.register-link a {
+    color: #1f2a6b;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-link a:hover { color: #f5c542; }
+
+/* Messages */
+#auto-disappear-messages {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 9999;
+    max-width: 400px;
+}
+
+.alert {
+    border-radius: 12px;
+    border: none;
+    backdrop-filter: blur(10px);
+    margin-bottom: 12px;
+    animation: slideInRight 0.4s ease-out;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+</style>
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height:80vh;">
+    <div class="row login-glass w-75">
+        <!-- LEFT BRAND -->
+        <div class="col-md-6 login-brand d-flex flex-column justify-content-center">
+            <h1>Online Auction</h1>
+            <p>Bid smart. Sell faster. Experience a secure auction platform.</p>
+        </div>
+
+        <!-- RIGHT FORM -->
+        <div class="col-md-6 login-form">
+            <h2 class="text-center mb-4">Sign In</h2>
+
+            <!-- MESSAGES -->
+            <div id="auto-disappear-messages">
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+ <form method="post">
+    {% csrf_token %}
+    <div class="form-group">
+        <input type="text" name="username" required placeholder=" ">
+        <label>Username</label>
+        <i class="fas fa-user"></i>
+    </div>
+    <div class="form-group">
+        <input type="password" name="password" required placeholder=" ">
+        <label>Password</label>
+        <i class="fas fa-lock"></i>
+    </div>
+    <button type="submit" class="btn-login">
+        <i class="fas fa-sign-in-alt me-2"></i>LOGIN
+    </button>
+    <div class="register-link">
+        New here? <a href="{% url 'signup' %}">Create an account</a>
+    </div>
+</form>
+
+        </div>
+    </div>
+</div>
+
+<script>
+// Auto-hide messages (5 seconds)
+document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function() {
+        const alerts = document.querySelectorAll('#auto-disappear-messages .alert');
+        alerts.forEach(function(alert) {
+            alert.style.transition = 'opacity 0.5s';
+            alert.style.opacity = '0';
+            setTimeout(() => {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            }, 500);
+        });
+    }, 5000);
+});
+</script>
+
+{% endblock %}

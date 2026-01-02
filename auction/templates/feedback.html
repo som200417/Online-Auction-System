@@ -1,0 +1,128 @@
+{% extends 'navigation.html' %}
+{% block body %}
+{% load static %}
+
+<style>
+  body {
+    background: #f1f5f9;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0; /* remove body margin */
+    padding: 0; /* remove body padding */
+  }
+
+  /* Card Container */
+  .feedback-card {
+    background: #ffffff; /* white card background */
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    padding: 40px;
+    max-width: 900px;
+    margin: 100px auto 100px auto; /* gap from navbar */
+    transition: transform 0.3s;
+  }
+
+  .feedback-card:hover {
+    transform: translateY(-5px);
+  }
+
+  /* Header */
+  .feedback-card h2 {
+    color: #0d1b2a;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  label {
+    font-weight: 600;
+    color: #1f2a6b;
+  }
+
+  .form-control:focus {
+    border-color: #1f2a6b;
+    box-shadow: 0 0 5px rgba(31,42,107,0.5);
+  }
+
+  /* Submit Button */
+  .btn-submit {
+    background: linear-gradient(135deg, #1f2a6b, #3a4dbf);
+    color: white;
+    font-weight: 600;
+    border-radius: 50px;
+    padding: 10px 25px;
+    border: none;
+    transition: 0.3s;
+  }
+
+  .btn-submit:hover {
+    background: linear-gradient(135deg, #3a4dbf, #1f2a6b);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+
+  .feedback-icon {
+    font-size: 60px;
+    color: #3a4dbf;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 768px) {
+    .feedback-card {
+      padding: 20px;
+      margin: 80px 15px; /* smaller gap on mobile */
+    }
+    .feedback-icon {
+      font-size: 50px;
+    }
+  }
+</style>
+
+<div class="feedback-card">
+    <div class="text-center">
+        <i class="fa fa-comments feedback-icon"></i>
+        <h2>Send Feedback</h2>
+        <p class="text-muted">We value your feedback! Please share your thoughts below.</p>
+        <hr>
+    </div>
+
+    <form method="post" action="" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                <label>Date</label>
+                <input type="text" class="form-control" name="date" value="{{date1}}" readonly>
+            </div>
+            <div class="form-group col-md-6">
+                <label>Username</label>
+                <input type="text" class="form-control" name="uname" value="{{request.user.username}}" readonly>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                <label>Email</label>
+                <input type="email" class="form-control" name="email" value="{{request.user.email}}" readonly>
+            </div>
+            <div class="form-group col-md-6">
+                <label>Contact</label>
+                <input type="number" class="form-control" name="contact" value="{{pro.contact}}" readonly>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Description</label>
+            <textarea class="form-control" name="desc" rows="4" placeholder="Write your feedback here..."></textarea>
+        </div>
+
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-submit">Submit Feedback</button>
+        </div>
+    </form>
+</div>
+
+{% if terror %}
+<script>
+    alert('Feedback sent successfully!');
+</script>
+{% endif %}
+
+{% endblock %}

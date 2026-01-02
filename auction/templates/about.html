@@ -1,0 +1,155 @@
+{% extends 'navigation.html' %}
+{% load static %}
+{% block body %}
+
+
+<style>
+  body {
+    background: linear-gradient(135deg, #eef2f3, #d9e4f5);
+    min-height: 100vh;
+  }
+
+  .page-title {
+    font-weight: 800;
+    font-size: 2.4rem;
+    background: linear-gradient(90deg, #1d2671, #c33764);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+  }
+
+  .glass-card:hover {
+    transform: translateY(-6px);
+  }
+
+  .section-title {
+    font-weight: 700;
+    color: #1d2671;
+    margin-top: 20px;
+  }
+
+  .about-img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
+  }
+
+  ul li {
+    margin-bottom: 8px;
+  }
+  /* About Page Background */
+#about {
+    background: linear-gradient(135deg, #eef2f7, #ffffff);
+    padding: 60px 0;
+}
+
+/* About Cards */
+.about-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 18px;
+    border: none;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Card Titles */
+.about-card-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #1d2671, #c33764);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Icons */
+.about-icon {
+    font-size: 38px;
+    color: #1d2671;
+}
+
+/* Text */
+.about-card p, 
+.about-card li {
+    color: #555;
+    font-size: 15px;
+}
+
+</style>
+<section id="about">
+    <div class="container">
+
+        <!-- Heading -->
+        <div class="text-center mb-5">
+            <h2 class="section-title">About Us</h2>
+            <p class="text-muted">A modern platform connecting buyers and sellers worldwide</p>
+        </div>
+
+        <div class="row">
+
+            <!-- Image Card -->
+            <div class="col-md-6 mb-4">
+                <div class="card about-card h-100">
+                    <img src="{% static 'images/about_auction.jpg' %}" 
+                         class="card-img-top rounded-top" 
+                         style="height:350px; object-fit:cover;">
+                </div>
+            </div>
+
+            <!-- Vision & Mission -->
+            <div class="col-md-6 mb-4">
+                <div class="card about-card p-4 h-100">
+                    <h5 class="about-card-title">Our Vision</h5>
+                    <p>To create a global community where auctions are accessible, efficient, and exciting for everyone.</p>
+
+                    <hr>
+
+                    <h5 class="about-card-title">Our Mission</h5>
+                    <p>To empower users with a platform that fosters innovation, trust, and mutual success in the online auction ecosystem.</p>
+                </div>
+            </div>
+
+            <!-- What We Do -->
+            <div class="col-md-6 mb-4">
+                <div class="card about-card p-4 h-100">
+                    <h5 class="about-card-title">What We Do</h5>
+                    <ul>
+                        <li>Real-time bidding for buyers</li>
+                        <li>Global reach for sellers</li>
+                        <li>Secure transaction handling</li>
+                        <li>Admin monitoring & control</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Why Choose Us -->
+            <div class="col-md-6 mb-4">
+                <div class="card about-card p-4 h-100">
+                    <h5 class="about-card-title">Why Choose Us?</h5>
+                    <ul>
+                        <li>Transparent bidding system</li>
+                        <li>High security & encryption</li>
+                        <li>Easy-to-use interface</li>
+                        <li>24×7 support</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

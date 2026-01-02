@@ -1,0 +1,212 @@
+{% extends 'navigation.html' %}
+{% block body %}
+{% load static %}
+
+<style>
+body {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Glass Card */
+.register-glass {
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+    overflow: hidden;
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+/* Left Branding */
+.register-brand {
+    background: linear-gradient(160deg, #1f2a6b, #2b3a8f);
+    color: white;
+    padding: 50px;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+}
+
+.register-brand h1 {
+    color: #f5c542;
+    font-weight: 800;
+}
+
+.register-brand p {
+    font-size: 15px;
+    opacity: 0.9;
+}
+
+/* Right Form */
+.register-form {
+    padding: 40px;
+}
+
+/* Floating Inputs */
+.form-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+.form-group label {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    color: #777;
+    background: white;
+    padding: 0 5px;
+    transform: translateY(-50%);
+    transition: 0.3s;
+    pointer-events: none;
+}
+
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label {
+    top: -8px;
+    font-size: 12px;
+    color: #1f2a6b;
+}
+
+/* Button */
+.btn-register {
+    width: 100%;
+    background: linear-gradient(135deg, #f5c542, #e0b533);
+    border: none;
+    padding: 12px;
+    border-radius: 30px;
+    font-weight: 700;
+    color: #1f2a6b;
+    transition: 0.3s;
+}
+
+.btn-register:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Radio buttons */
+.custom-control-label {
+    font-weight: 600;
+}
+
+/* Register Link for Existing Users */
+.existing-link {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.existing-link a {
+    color: #1f2a6b;
+    font-weight: 600;
+}
+</style>
+
+<div class="container d-flex justify-content-center align-items-center">
+    <div class="row register-glass w-75">
+
+        <!-- LEFT BRAND -->
+        <div class="col-md-5 register-brand d-flex flex-column justify-content-center">
+            <h1>Join Online Auction</h1>
+            <p>
+                Register now to bid smart, sell faster, and enjoy a secure auction experience.
+            </p>
+            <div class="existing-link">
+                Already have an account? <a style="color: white;" href="{% url 'login_user' %}">Login Here</a>
+            </div>
+        </div>
+
+        <!-- RIGHT FORM -->
+        <div class="col-md-7 register-form">
+            <h2 class="text-center mb-4">Create Account</h2>
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <input type="text" name="uname" required placeholder=" ">
+                        <label>Username</label>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <input type="password" name="pwd" required placeholder=" ">
+                        <label>Password</label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <input type="text" name="fname" required placeholder=" ">
+                        <label>First Name</label>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <input type="text" name="lname" required placeholder=" ">
+                        <label>Last Name</label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group col-md-12">
+                        <input type="text" name="contact" required placeholder=" ">
+                        <label>Contact</label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <input type="email" name="email" required placeholder=" ">
+                        <label>Email Address</label>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <input type="text" name="add" required placeholder=" ">
+                        <label>Address</label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <input type="date" name="dob" required placeholder=" ">
+                        <label>Date of Birth</label>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <input type="file" name="image">
+                        <label>Upload Image</label>
+                    </div>
+                </div>
+
+                <div class="form-row mb-3">
+                    <label class="col-md-12 mb-2">Register As</label>
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" id="customRadioInline1" name="reg" class="custom-control-input" value="Seller" required>
+                        <label class="custom-control-label" for="customRadioInline1">Seller</label>
+                    </div>
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" id="customRadioInline2" name="reg" class="custom-control-input" value="Bidder" required>
+                        <label class="custom-control-label" for="customRadioInline2">Bidder</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-register">Register</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+{% if error %}
+<script>
+    alert('Registered Successfully');
+    window.location = "{% url 'login_user' %}";
+</script>
+{% endif %}
+
+{% endblock %}

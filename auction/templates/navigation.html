@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {% load static %}
+    <title>Online Auction System</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Font Awesome (Latest) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" />
+
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <style>
+      /* Beautiful Auto-Disappearing Messages */
+      #auto-disappear-messages {
+          position: fixed;
+          top: 80px;
+          right: 20px;
+          z-index: 9999;
+          max-width: 400px;
+      }
+
+      .alert {
+          border-radius: 12px;
+          border: none;
+          box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+          backdrop-filter: blur(10px);
+          font-family: 'Segoe UI', system-ui, sans-serif;
+          margin-bottom: 12px;
+          animation: slideInRight 0.4s ease-out;
+          padding: 1.2rem 1.5rem;
+      }
+
+      .alert-success {
+          background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+          color: #fff;
+          box-shadow: 0 8px 25px rgba(86, 171, 47, 0.3);
+      }
+
+      .alert-danger, .alert-error {
+          background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+          color: white;
+          box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+      }
+
+      .alert-warning {
+          background: linear-gradient(135deg, #f39c12 0%, #f1c40f 100%);
+          color: white;
+          box-shadow: 0 8px 25px rgba(243, 156, 18, 0.4);
+      }
+
+      .alert-info {
+          background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+          color: white;
+          box-shadow: 0 8px 25px rgba(79, 172, 254, 0.4);
+      }
+
+      .btn-close {
+          filter: invert(1);
+          opacity: 0.8;
+          transition: opacity 0.3s ease;
+      }
+
+      .btn-close:hover {
+          opacity: 1;
+      }
+
+      @keyframes slideInRight {
+          from {
+              transform: translateX(100%);
+              opacity: 0;
+          }
+          to {
+              transform: translateX(0);
+              opacity: 1;
+          }
+      }
+
+      .alert:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 12px 35px rgba(0,0,0,0.25) !important;
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      @media (max-width: 768px) {
+          #auto-disappear-messages {
+              right: 10px;
+              left: 10px;
+              max-width: none;
+              top: 60px;
+          }
+          
+          .alert {
+              margin-bottom: 8px;
+              font-size: 0.95rem;
+          }
+      }
+
+      .nav-link:hover {
+          font-weight: bold;
+          background-color: #ffc107;
+          border-radius: 10px;
+      }
+
+      /* Locked Nav Items */
+      .nav-link.locked {
+          opacity: 0.5;
+          cursor: not-allowed;
+          position: relative;
+      }
+
+      .nav-link.locked:hover {
+          background-color: transparent;
+          font-weight: normal;
+      }
+
+      /* Lock Icon Styling */
+      .lock-icon {
+          margin-left: 8px;
+          color: #dc3545;
+          font-size: 0.9rem;
+      }
+
+      /* Tooltip for locked items */
+      .locked-item {
+          position: relative;
+          display: inline-block;
+      }
+
+      .locked-item::after {
+          content: "Seller Only";
+          position: absolute;
+          bottom: 100%;
+          left: 50%;
+          transform: translateX(-50%);
+          background-color: #dc3545;
+          color: white;
+          padding: 6px 10px;
+          border-radius: 6px;
+          font-size: 12px;
+          white-space: nowrap;
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity 0.3s ease;
+          z-index: 1000;
+          margin-bottom: 8px;
+      }
+
+      .locked-item:hover::after {
+          opacity: 1;
+      }
+
+      /* Creative Auction Cards */
+      .auction-card {
+          background: rgba(255, 255, 255, 0.78);
+          backdrop-filter: blur(14px);
+          border-radius: 18px;
+          border: none;
+          box-shadow: 0 14px 35px rgba(0, 0, 0, 0.1);
+          transition: all 0.3s ease;
+      }
+      
+      .auction-card:hover {
+          transform: translateY(-8px);
+          box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+      }
+      
+      .auction-card-header {
+          font-weight: 700;
+          font-size: 1.3rem;
+          background: linear-gradient(90deg, #1d2671, #c33764);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+      }
+      
+      .auction-card-icon {
+          font-size: 40px;
+          color: #1d2671;
+      }
+    </style>
+  </head>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+  <script>
+    $(document).ready(function () {
+      if(document.getElementById('myTable')) {
+        $('#myTable').DataTable()
+      }
+    })
+    
+    if(document.getElementById('currentYear')) {
+      document.getElementById('currentYear').textContent = new Date().getFullYear()
+    }
+  </script>
+
+  <body>
+    <div class="container-fluid border-bottom py-3" style="background-color:#f5f5f5;">
+      <div class="row align-items-center">
+        <!-- Logo & Title -->
+        <div class="col-md-6 d-flex align-items-center">
+          <img src="{% static 'images/logo.png' %}" alt="Logo" class="me-3" style="width:70px;height:70px" />
+
+          <div>
+            <h2 class="mb-0 fw-bold text-dark">Online Auction System</h2>
+            <small class="text-muted">Bid • Win • Sell</small>
+          </div>
+        </div>
+
+        <!-- Contact & Social -->
+        <div class="col-md-6 text-md-end mt-3 mt-md-0">
+          <span class="me-3 fw-semibold text-dark">
+            <i class="fa-solid fa-phone text-primary me-1"></i>
+            +91-8604427153
+          </span>
+
+          <a href="#" class="text-danger fs-5 me-3"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="text-success fs-5 me-3"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" class="text-primary fs-5 me-3"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" class="text-info fs-5"><i class="fa-brands fa-telegram"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Welcome Banner -->
+    <div class="container-fluid" style="background-color:#f5f5f5;">
+      <div class="text-center fw-bold py-2 text-dark">Welcome to the Online Auction System – Bid Smart, Win Big!</div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+      <div class="container-fluid">
+        <!-- Brand -->
+        <a class="navbar-brand fw-bold" href="{% url 'profile1' %}">Online Auction</a>
+
+        <!-- Mobile toggle -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"><span class="navbar-toggler-icon"></span></button>
+
+        <!-- Navbar content -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <!-- Left menu -->
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            
+            {% if user.is_authenticated %}
+
+              <!-- ========== BIDDER ONLY ACCESS ========== -->
+              {% if is_bidder and not is_seller and not is_superuser %}
+                
+                <!-- HOME -->
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'profile1' %}">
+                    <ion-icon name="home-sharp"></ion-icon> Home
+                  </a>
+                </li>
+
+                <!-- AUCTION -->
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'view_auction' 0 %}">
+                    <ion-icon name="eye"></ion-icon> Auction
+                  </a>
+                </li>
+
+                <!-- BIDDER STATUS -->
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'bidding_status' %}">
+                    <ion-icon name="stats-chart"></ion-icon> Bidder Status
+                  </a>
+                </li>
+
+                <!-- LOCKED: Add Product -->
+                <li class="nav-item">
+                  <a class="nav-link locked locked-item" onclick="showBidderLockMessage(event)">
+                    <ion-icon name="add-circle"></ion-icon> Add Product
+                    <i class="fa-solid fa-lock lock-icon"></i>
+                  </a>
+                </li>
+
+                <!-- LOCKED: All Products -->
+                <li class="nav-item">
+                  <a class="nav-link locked locked-item" onclick="showBidderLockMessage(event)">
+                    <ion-icon name="cube"></ion-icon> All Products
+                    <i class="fa-solid fa-lock lock-icon"></i>
+                  </a>
+                </li>
+
+                <!-- LOCKED: Seller Status -->
+                <li class="nav-item">
+                  <a class="nav-link locked locked-item" onclick="showBidderLockMessage(event)">
+                    <ion-icon name="trending-up"></ion-icon> Seller Status
+                    <i class="fa-solid fa-lock lock-icon"></i>
+                  </a>
+                </li>
+
+              <!-- ========== SELLER ONLY ACCESS ========== -->
+              {% elif is_seller and not is_bidder and not is_superuser %}
+                
+                <!-- HOME -->
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'profile1' %}">
+                    <ion-icon name="home-sharp"></ion-icon> Home
+                  </a>
+                </li>
+
+                <!-- AUCTION -->
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'view_auction' 0 %}">
+                    <ion-icon name="eye"></ion-icon> Auction
+                  </a>
+                </li>
+
+                <!-- ADD PRODUCT -->
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'add_product' %}">
+                    <ion-icon name="add-circle"></ion-icon> Add Product
+                  </a>
+                </li>
+
+                <!-- ALL PRODUCTS -->
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'all_product' %}">
+                    <ion-icon name="cube"></ion-icon> All Products
+                  </a>
+                </li>
+
+                <!-- SELLER STATUS -->
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'bidding_status2' %}">
+                    <ion-icon name="trending-up"></ion-icon> Seller Status
+                  </a>
+                </li>
+
+              <!-- ========== BOTH BIDDER & SELLER ACCESS ========== -->
+              {% elif is_bidder and is_seller and not is_superuser %}
+                
+                <!-- HOME -->
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'profile1' %}">
+                    <ion-icon name="home-sharp"></ion-icon> Home
+                  </a>
+                </li>
+
+                <!-- AUCTION -->
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'view_auction' 0 %}">
+                    <ion-icon name="eye"></ion-icon> Auction
+                  </a>
+                </li>
+
+                <!-- BIDDER STATUS -->
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'bidding_status' %}">
+                    <ion-icon name="stats-chart"></ion-icon> Bidder Status
+                  </a>
+                </li>
+
+                <!-- ADD PRODUCT -->
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'add_product' %}">
+                    <ion-icon name="add-circle"></ion-icon> Add Product
+                  </a>
+                </li>
+
+                <!-- ALL PRODUCTS -->
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'all_product' %}">
+                    <ion-icon name="cube"></ion-icon> All Products
+                  </a>
+                </li>
+
+                <!-- SELLER STATUS -->
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'bidding_status2' %}">
+                    <ion-icon name="trending-up"></ion-icon> Seller Status
+                  </a>
+                </li>
+
+              <!-- ========== SUPERUSER/ADMIN ACCESS - EVERYTHING ========== -->
+              {% elif is_superuser %}
+                
+                <!-- HOME -->
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'profile1' %}">
+                    <ion-icon name="home-sharp"></ion-icon> Home
+                  </a>
+                </li>
+
+                <!-- AUCTION -->
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'view_auction' 0 %}">
+                    <ion-icon name="eye"></ion-icon> Auction
+                  </a>
+                </li>
+
+                <!-- BIDDER STATUS -->
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'bidding_status' %}">
+                    <ion-icon name="stats-chart"></ion-icon> Bidder Status
+                  </a>
+                </li>
+
+                <!-- ADD PRODUCT -->
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'add_product' %}">
+                    <ion-icon name="add-circle"></ion-icon> Add Product
+                  </a>
+                </li>
+
+                <!-- ALL PRODUCTS -->
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'all_product' %}">
+                    <ion-icon name="cube"></ion-icon> All Products
+                  </a>
+                </li>
+
+                <!-- SELLER STATUS -->
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'bidding_status2' %}">
+                    <ion-icon name="trending-up"></ion-icon> Seller Status
+                  </a>
+                </li>
+
+              {% endif %}
+
+              <!-- ========== COMMON ITEMS (ALL AUTHENTICATED USERS) ========== -->
+              
+              <!-- FEEDBACK -->
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'feedback' %}">
+                  <ion-icon name="chatbox-ellipses"></ion-icon> Feedback
+                </a>
+              </li>
+
+              <!-- ABOUT -->
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'about' %}">
+                  <ion-icon name="information-circle"></ion-icon> About
+                </a>
+              </li>
+
+              <!-- CONTACT -->
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'contact' %}">
+                  <ion-icon name="call"></ion-icon> Contact
+                </a>
+              </li>
+
+            {% endif %}
+
+          </ul>
+
+          <!-- Right side - User menu -->
+          <ul class="navbar-nav ms-auto">
+            {% if user.is_authenticated %}
+              <!-- User dropdown -->
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle fw-bold" href="#" role="button" data-bs-toggle="dropdown">
+                  <ion-icon name="person-circle"></ion-icon>
+                  {{ user.username }}
+                  {% if is_superuser %}
+                    <span class="badge bg-danger ms-2">Admin</span>
+                  {% elif is_bidder and is_seller %}
+                    <span class="badge bg-warning ms-2">Both</span>
+                  {% elif is_bidder %}
+                    <span class="badge bg-info ms-2">Bidder</span>
+                  {% elif is_seller %}
+                    <span class="badge bg-success ms-2">Seller</span>
+                  {% endif %}
+                </a>
+
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <a class="dropdown-item" href="{% url 'profile1' %}">View Profile</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="{% url 'edit_profile1' %}">Edit Profile</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="{% url 'change_password1' %}">Change Password</a>
+                  </li>
+                  <li>
+                    <hr class="dropdown-divider" />
+                  </li>
+                  <li>
+                    <a class="dropdown-item text-danger" href="{% url 'logout' %}">Logout</a>
+                  </li>
+                </ul>
+              </li>
+            {% else %}
+              <!-- Login dropdown -->
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle fw-bold" href="#" role="button" data-bs-toggle="dropdown">
+                  <ion-icon name="log-in"></ion-icon> Login
+                </a>
+
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <a class="dropdown-item" href="{% url 'login_user' %}">User Login</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="{% url 'login_admin' %}">Admin Login</a>
+                  </li>
+                </ul>
+              </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Messages Container -->
+    <div class="alert-container" id="auto-disappear-messages">
+      {% if messages %}
+          {% for message in messages %}
+              <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                  {{ message }}
+                  <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+              </div>
+          {% endfor %}
+      {% endif %}
+    </div>
+
+    <script>
+    // Auto-hide messages after 3 seconds
+    document.addEventListener('DOMContentLoaded', function() {
+        const alerts = document.querySelectorAll('.alert');
+        alerts.forEach(function(alert) {
+            setTimeout(function() {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            }, 3000);
+        });
+    });
+
+    // Show message when bidder tries to access seller features
+    function showBidderLockMessage(event) {
+        event.preventDefault();
+        alert('🔒 This feature is for sellers only!\n\nTo access these features, you need to register as a seller.');
+    }
+    </script>
+
+    {% block body %}
+    {% endblock %}
+
+    <footer>
+      <hr style="border-top: 1px solid lightgray;" />
+      <div class="row">
+        <div class="col-md-12 text-center">
+          <p>
+            © <span id="currentYear"></span> Online Auction System. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/ionicons@5.0.0/dist/ionicons.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+  </body>
+</html>

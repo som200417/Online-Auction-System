@@ -1,0 +1,422 @@
+{% extends 'navigation3.html' %}
+{% load static %}
+
+{% block body1 %}
+<style>
+    body {
+        background-color: #f4f4f4;
+    }
+
+    .edit-container {
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(14px);
+        border-radius: 15px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        padding: 3rem 2rem;
+        margin-top: 3rem;
+        margin-bottom: 3rem;
+    }
+
+    .edit-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .edit-header h2 {
+        font-weight: 700;
+        font-size: 2.2rem;
+        background: linear-gradient(90deg, #1d2671, #c33764);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-divider {
+        height: 3px;
+        background: linear-gradient(90deg, #1d2671, #c33764);
+        border-radius: 2px;
+        width: 100px;
+        margin: 1rem auto;
+    }
+
+    .form-content {
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .form-group label {
+        font-weight: 600;
+        color: #1d2671;
+        margin-bottom: 0.6rem;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .form-control {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 0.8rem 1rem;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background-color: #f9f9f9;
+    }
+
+    .form-control:focus {
+        border-color: #1d2671;
+        background-color: white;
+        box-shadow: 0 0 0 3px rgba(29, 38, 113, 0.1);
+        outline: none;
+    }
+
+    .form-control:disabled,
+    .form-control[readonly] {
+        background-color: #f0f0f0;
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+        margin-bottom: 0;
+    }
+
+    .image-preview-section {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 2rem;
+        align-items: flex-end;
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid #e8e8e8;
+    }
+
+    .image-upload-wrapper {
+        flex: 1;
+    }
+
+    .image-preview-wrapper {
+        text-align: center;
+    }
+
+    .image-preview {
+        width: 120px;
+        height: 150px;
+        border-radius: 10px;
+        border: 3px solid #1d2671;
+        object-fit: cover;
+        box-shadow: 0 4px 12px rgba(29, 38, 113, 0.2);
+        transition: transform 0.3s ease;
+    }
+
+    .image-preview:hover {
+        transform: scale(1.05);
+    }
+
+    .file-input-wrapper {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .file-input-wrapper input[type="file"] {
+        position: absolute;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    .form-control[type="file"] {
+        padding: 0.8rem 1rem;
+        cursor: pointer;
+    }
+
+    .submit-button {
+        background: linear-gradient(135deg, #1d2671, #c33764);
+        border: none;
+        color: white;
+        padding: 1rem 3rem;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        width: 100%;
+        margin-top: 2rem;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 4px 15px rgba(29, 38, 113, 0.3);
+        cursor: pointer;
+    }
+
+    .submit-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(195, 55, 100, 0.4);
+        color: white;
+    }
+
+    .submit-button:active {
+        transform: translateY(-1px);
+    }
+
+    .submit-button i {
+        margin-right: 0.5rem;
+    }
+
+    .form-icon {
+        color: #c33764;
+        font-size: 1rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .edit-container {
+            padding: 1.5rem 1rem;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .edit-header h2 {
+            font-size: 1.8rem;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .image-preview-section {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-control {
+            font-size: 16px;
+        }
+
+        .submit-button {
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+        }
+    }
+
+    /* Form section spacing */
+    .form-section {
+        margin-bottom: 2rem;
+    }
+
+    .form-section-title {
+        font-weight: 600;
+        color: #1d2671;
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #e8e8e8;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .section-icon {
+        color: #c33764;
+        font-size: 1.2rem;
+    }
+</style>
+
+<div class="container py-5">
+    <!-- Edit Header -->
+    <div class="edit-header">
+        <h2>
+            <i class="fas fa-user-edit"></i> Edit Profile
+        </h2>
+        <div class="form-divider"></div>
+    </div>
+
+    <!-- Edit Form Card -->
+    <div class="edit-container">
+        <div class="form-content">
+            
+            <form method="post" action="" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <!-- Personal Information Section -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <i class="fas fa-user-circle section-icon"></i>
+                        Personal Information
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fname">
+                                <i class="fas fa-user form-icon"></i>First Name
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                value="{{ pro.user.first_name }}" 
+                                name="fname" 
+                                id="fname"
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="lname">
+                                <i class="fas fa-user form-icon"></i>Last Name
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                name="lname" 
+                                value="{{ pro.user.last_name }}" 
+                                id="lname"
+                                required
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Information Section -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <i class="fas fa-lock section-icon"></i>
+                        Account Information
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="uname">
+                                <i class="fas fa-at form-icon"></i>Username
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                name="uname" 
+                                value="{{ pro.user.username }}" 
+                                id="uname" 
+                                readonly
+                            >
+                            <small class="text-muted d-block mt-2">
+                                <i class="fas fa-info-circle"></i> Username cannot be changed
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">
+                                <i class="fas fa-envelope form-icon"></i>Email Address
+                            </label>
+                            <input 
+                                type="email" 
+                                class="form-control" 
+                                name="email" 
+                                value="{{ pro.user.email }}" 
+                                id="email"
+                                required
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Information Section -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <i class="fas fa-phone section-icon"></i>
+                        Contact Information
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contact">
+                                <i class="fas fa-phone form-icon"></i>Contact Number
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                id="contact" 
+                                value="{{ pro.contact }}" 
+                                name="contact"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="address">
+                                <i class="fas fa-map-marker-alt form-icon"></i>Address
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                name="address" 
+                                value="{{ pro.address }}" 
+                                id="address"
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Image Section -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <i class="fas fa-image section-icon"></i>
+                        Profile Picture
+                    </div>
+
+                    <div class="image-preview-section">
+                        <div class="image-upload-wrapper">
+                            <div class="form-group">
+                                <label for="image">
+                                    <i class="fas fa-cloud-upload-alt form-icon"></i>Upload New Image
+                                </label>
+                                <input 
+                                    type="file" 
+                                    class="form-control" 
+                                    id="image" 
+                                    name="image"
+                                    accept="image/*"
+                                >
+                                <small class="text-muted d-block mt-2">
+                                    <i class="fas fa-info-circle"></i> Supported formats: JPG, PNG, GIF (Max 5MB)
+                                </small>
+                            </div>
+                        </div>
+
+                        <div class="image-preview-wrapper">
+                            <label style="color: #1d2671; font-weight: 600; margin-bottom: 0.5rem; display: block;">
+                                Current Picture
+                            </label>
+                            {% if pro.image %}
+                                <img src="{{ pro.image.url }}" alt="Current Profile Picture" class="image-preview">
+                            {% else %}
+                                <div style="width: 120px; height: 150px; background: #e8e8e8; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                                    <i class="fas fa-user" style="font-size: 3rem; color: #ccc;"></i>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn submit-button">
+                    <i class="fas fa-save"></i> Update Profile
+                </button>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+{% if terror %}
+<script>
+    alert('Profile Updated Successfully');
+    window.location = "{% url 'profile1' %}";
+</script>
+{% endif %}
+
+{% endblock %}

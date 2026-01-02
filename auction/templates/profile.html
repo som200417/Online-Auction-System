@@ -1,0 +1,256 @@
+{% extends 'navigation3.html' %}
+{% load static %}
+
+{% block body1 %}
+<style>
+    body {
+        background-color: #f4f4f4;
+    }
+
+    .profile-container {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e0e0e0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        padding: 3rem 2rem;
+        margin-top: 3rem;
+        margin-bottom: 3rem;
+    }
+
+    .profile-header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+    }
+
+    .profile-header h2 {
+        font-weight: 700;
+        font-size: 2.2rem;
+        background: linear-gradient(90deg, #1d2671, #c33764);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+    }
+
+    .divider {
+        height: 3px;
+        background: linear-gradient(90deg, #1d2671, #c33764);
+        border-radius: 2px;
+        width: 100px;
+        margin: 1rem auto;
+    }
+
+    .profile-content {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .profile-row {
+        display: flex;
+        align-items: center;
+        padding: 1.5rem 0;
+        border-bottom: 1px solid #f0f0f0;
+        transition: all 0.3s ease;
+    }
+
+    .profile-row:last-child {
+        border-bottom: none;
+    }
+
+    .profile-row:hover {
+        background-color: #f9f9f9;
+        padding-left: 0.5rem;
+    }
+
+    .profile-label {
+        font-weight: 600;
+        color: #1d2671;
+        min-width: 150px;
+        font-size: 1rem;
+    }
+
+    .profile-value {
+        color: #666;
+        font-size: 1rem;
+        word-break: break-word;
+        flex: 1;
+    }
+
+    .profile-image {
+        text-align: center;
+        padding: 1.5rem 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .profile-image img {
+        width: 120px;
+        height: 150px;
+        border-radius: 10px;
+        border: 3px solid #1d2671;
+        object-fit: cover;
+        box-shadow: 0 4px 12px rgba(29, 38, 113, 0.2);
+        transition: transform 0.3s ease;
+    }
+
+    .profile-image img:hover {
+        transform: scale(1.05);
+    }
+
+    .edit-button {
+        background: linear-gradient(135deg, #1d2671, #c33764);
+        border: none;
+        color: white;
+        padding: 0.8rem 2rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1rem;
+        width: 100%;
+        margin-top: 2rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(29, 38, 113, 0.3);
+    }
+
+    .edit-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(195, 55, 100, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+
+    .edit-button:active {
+        transform: translateY(0);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .profile-container {
+            padding: 1.5rem 1rem;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .profile-header h2 {
+            font-size: 1.8rem;
+        }
+
+        .profile-label {
+            min-width: 120px;
+            font-size: 0.95rem;
+        }
+
+        .profile-value {
+            font-size: 0.95rem;
+        }
+
+        .profile-image img {
+            width: 100px;
+            height: 130px;
+        }
+    }
+
+    /* Icon styling */
+    .profile-icon {
+        margin-right: 0.5rem;
+        color: #1d2671;
+        font-size: 1.1rem;
+    }
+</style>
+
+<div class="container py-5">
+    <!-- Profile Header -->
+    <div class="profile-header">
+        <h2>
+            <i class="fas fa-user-circle"></i> My Profile
+        </h2>
+        <div class="divider"></div>
+    </div>
+
+    <!-- Profile Card -->
+    <div class="profile-container">
+        <div class="profile-content">
+            
+            <!-- Profile Image -->
+            <div class="profile-image">
+                {% if pro.image %}
+                    <img src="{{ pro.image.url }}" alt="Profile Picture">
+                {% else %}
+                    <img src="{% static 'images/default-profile.png' %}" alt="Default Profile">
+                {% endif %}
+            </div>
+
+            <!-- Full Name -->
+            <div class="profile-row">
+                <div class="profile-label">
+                    <i class="fas fa-user profile-icon"></i>Full Name:
+                </div>
+                <div class="profile-value">
+                    {{ pro.user.first_name }} {{ pro.user.last_name }}
+                </div>
+            </div>
+
+            <!-- Email -->
+            <div class="profile-row">
+                <div class="profile-label">
+                    <i class="fas fa-envelope profile-icon"></i>Email:
+                </div>
+                <div class="profile-value">
+                    <a href="mailto:{{ pro.user.email }}" style="color: #1d2671; text-decoration: none;">
+                        {{ pro.user.email }}
+                    </a>
+                </div>
+            </div>
+
+            <!-- Date of Birth -->
+            <div class="profile-row">
+                <div class="profile-label">
+                    <i class="fas fa-calendar profile-icon"></i>Date of Birth:
+                </div>
+                <div class="profile-value">
+                    {% if pro.dob %}
+                        {{ pro.dob|date:"d M, Y" }}
+                    {% else %}
+                        <span style="color: #999;">Not provided</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="profile-row">
+                <div class="profile-label">
+                    <i class="fas fa-phone profile-icon"></i>Contact:
+                </div>
+                <div class="profile-value">
+                    {% if pro.contact %}
+                        <a href="tel:{{ pro.contact }}" style="color: #1d2671; text-decoration: none;">
+                            {{ pro.contact }}
+                        </a>
+                    {% else %}
+                        <span style="color: #999;">Not provided</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Address -->
+            <div class="profile-row">
+                <div class="profile-label">
+                    <i class="fas fa-map-marker-alt profile-icon"></i>Address:
+                </div>
+                <div class="profile-value">
+                    {% if pro.address %}
+                        {{ pro.address }}
+                    {% else %}
+                        <span style="color: #999;">Not provided</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Edit Button -->
+            <a href="{% url 'edit_profile' %}" class="btn edit-button" style="text-decoration: none;">
+                <i class="fas fa-edit me-2"></i>Edit Profile
+            </a>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

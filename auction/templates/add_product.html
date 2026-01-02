@@ -1,0 +1,486 @@
+{% extends 'navigation.html' %}
+{% load static %}
+
+{% block body %}
+<style>
+    body {
+        background-color: #f4f4f4;
+    }
+
+    .add-product-container {
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(14px);
+        border-radius: 15px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        padding: 3rem;
+        margin-top: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .form-header h2 {
+        font-weight: 700;
+        font-size: 2.2rem;
+        background: linear-gradient(90deg, #1d2671, #c33764);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-header p {
+        color: #666;
+        font-size: 1rem;
+    }
+
+    .form-divider {
+        height: 3px;
+        background: linear-gradient(90deg, #1d2671, #c33764);
+        border-radius: 2px;
+        width: 100px;
+        margin: 1rem auto;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #1d2671;
+        margin-bottom: 0.7rem;
+        font-size: 1rem;
+        display: block;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        border: 1.5px solid #e0e0e0;
+        padding: 0.8rem 1rem;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: #f8f9fa;
+    }
+
+    .form-control:focus {
+        border-color: #1d2671;
+        background: #fff;
+        box-shadow: 0 0 0 0.2rem rgba(29, 38, 113, 0.15);
+        outline: none;
+    }
+
+    .form-control option {
+        padding: 8px;
+        background: white;
+        color: #333;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-row.full {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 1rem;
+        font-size: 1.1rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #1d2671, #c33764);
+        border: none;
+        border-radius: 10px;
+        color: white;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        margin-top: 1rem;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(29, 38, 113, 0.4);
+    }
+
+    .btn-submit:active {
+        transform: translateY(0);
+    }
+
+    .form-icon {
+        display: inline-block;
+        margin-right: 0.5rem;
+        color: #1d2671;
+    }
+
+    /* Messages */
+    #auto-disappear-messages {
+        position: fixed;
+        top: 80px;
+        right: 20px;
+        z-index: 9999;
+        max-width: 400px;
+    }
+
+    .alert {
+        border-radius: 12px;
+        border: none;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        animation: slideInRight 0.4s ease-out;
+        padding: 1.2rem 1.5rem;
+    }
+
+    .alert-success {
+        background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+        color: #fff;
+    }
+
+    .alert-danger {
+        background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+        color: white;
+    }
+
+    .alert-warning {
+        background: linear-gradient(135deg, #f39c12 0%, #f1c40f 100%);
+        color: white;
+    }
+
+    .alert-info {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        color: white;
+    }
+
+    .btn-close {
+        filter: invert(1);
+        opacity: 0.8;
+    }
+
+    @keyframes slideInRight {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    /* File input styling */
+    .file-input-wrapper {
+        position: relative;
+        overflow: hidden;
+        display: inline-block;
+        width: 100%;
+    }
+
+    .file-input-wrapper input[type=file] {
+        position: absolute;
+        left: -9999px;
+    }
+
+    .file-input-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        border: 2px dashed #1d2671;
+        border-radius: 10px;
+        background: #f8f9fa;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        color: #1d2671;
+        font-weight: 600;
+    }
+
+    .file-input-label:hover {
+        background: #e8eaf6;
+        border-color: #c33764;
+    }
+
+    .file-name {
+        color: #666;
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+
+        .add-product-container {
+            padding: 2rem 1.5rem;
+        }
+
+        .form-header h2 {
+            font-size: 1.8rem;
+        }
+
+        #auto-disappear-messages {
+            right: 10px;
+            left: 10px;
+            max-width: none;
+        }
+    }
+</style>
+
+<!-- Messages Container -->
+{% if messages %}
+    <div id="auto-disappear-messages">
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<div class="container py-5">
+    <!-- Form Header -->
+    <div class="form-header">
+        <h2>
+            <i class="fas fa-plus-circle form-icon"></i>Add New Product
+        </h2>
+        <p>List your product for auction</p>
+        <div class="form-divider"></div>
+    </div>
+
+    <!-- Add Product Form -->
+    <div class="add-product-container">
+        <form method="post" action="" id="indexForm" enctype="multipart/form-data" 
+              data-courses-url="{% url 'ajax_load_courses' %}" 
+              data-courses-url1="{% url 'ajax_load_courses1' %}">
+            {% csrf_token %}
+
+            <!-- Category and Sub-Category Row -->
+            <div class="form-row">
+                <!-- Category Selection -->
+                <div class="form-group">
+                    <label for="programming" class="form-label">
+                        <i class="fas fa-list form-icon"></i>Select Category
+                    </label>
+                    <select class="form-control" id="programming" name="cat" required>
+                        <option value="">--- Select Category ---</option>
+                        {% for i in cat %}
+                            <option value="{{ i.id }}">{{ i.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Sub-Category Selection -->
+                <div class="form-group">
+                    <label for="courses" class="form-label">
+                        <i class="fas fa-sitemap form-icon"></i>Select Sub-Category
+                    </label>
+                    <select class="form-control" id="courses" name="scat" required>
+                        <option value="">--- Select Sub-Category ---</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Product Name and Price Row -->
+            <div class="form-row">
+                <!-- Product Name -->
+                <div class="form-group">
+                    <label for="p_name" class="form-label">
+                        <i class="fas fa-box form-icon"></i>Product Name
+                    </label>
+                    <input type="text" class="form-control" id="p_name" name="p_name" 
+                           placeholder="Enter product name" required>
+                </div>
+
+                <!-- Minimum Price -->
+                <div class="form-group">
+                    <label for="price" class="form-label">
+                        <i class="fas fa-tag form-icon"></i>Minimum Price (₹)
+                    </label>
+                    <input type="number" class="form-control" id="price" name="price" 
+                           placeholder="Enter minimum starting price" min="0" step="0.01" required>
+                </div>
+            </div>
+
+            <!-- Product Image Upload -->
+            <div class="form-row full">
+                <div class="form-group">
+                    <label for="image" class="form-label">
+                        <i class="fas fa-image form-icon"></i>Product Image
+                    </label>
+                    <div class="file-input-wrapper">
+                        <input type="file" class="form-control" id="image" name="image" 
+                               accept="image/*" required onchange="updateFileName(this)">
+                        <label for="image" class="file-input-label">
+                            <div>
+                                <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                                <div>Click to upload or drag and drop</div>
+                                <div class="file-name" id="fileName">PNG, JPG, GIF (max 5MB)</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Session Date and Time Row -->
+            <div class="form-row">
+                <!-- Session Date -->
+                <div class="form-group">
+                    <label for="programming1" class="form-label">
+                        <i class="fas fa-calendar-alt form-icon"></i>Select Session Date
+                    </label>
+                    <select class="form-control" id="programming1" name="date" required>
+                        <option value="">--- Select Session Date ---</option>
+                        {% for i in sed %}
+                            <option value="{{ i.id }}">{{ i.date }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Session Time -->
+                <div class="form-group">
+                    <label for="courses1" class="form-label">
+                        <i class="fas fa-clock form-icon"></i>Session Time
+                    </label>
+                    <select class="form-control" id="courses1" name="time" required>
+                        <option value="">--- Select Session Time ---</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn-submit">
+                <i class="fas fa-check-circle me-2"></i>Submit Product
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Success Alert Script -->
+{% if terror %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const successAlert = document.createElement('div');
+        successAlert.className = 'alert alert-success alert-dismissible fade show';
+        successAlert.innerHTML = `
+            <i class="fas fa-check-circle me-2"></i>
+            <strong>Success!</strong> Product added successfully. Redirecting...
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        const messagesContainer = document.getElementById('auto-disappear-messages');
+        if (messagesContainer) {
+            messagesContainer.appendChild(successAlert);
+        }
+        
+        setTimeout(function() {
+            window.location = "{% url 'all_product' %}";
+        }, 2000);
+    });
+</script>
+{% endif %}
+
+<!-- Auto-hide messages script -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const alerts = document.querySelectorAll('#auto-disappear-messages .alert');
+        alerts.forEach(function(alert) {
+            setTimeout(function() {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            }, 4000);
+        });
+    });
+
+    // Update file name on selection
+    function updateFileName(input) {
+        const fileName = document.getElementById('fileName');
+        if (input.files && input.files[0]) {
+            const file = input.files[0];
+            fileName.textContent = file.name;
+            
+            // Check file size (5MB limit)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('File size must be less than 5MB');
+                input.value = '';
+                fileName.textContent = 'PNG, JPG, GIF (max 5MB)';
+            }
+        }
+    }
+
+    // Drag and drop functionality
+    const fileInput = document.getElementById('image');
+    const fileLabel = document.querySelector('.file-input-label');
+
+    if (fileLabel) {
+        fileLabel.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileLabel.style.background = '#e8eaf6';
+            fileLabel.style.borderColor = '#c33764';
+        });
+
+        fileLabel.addEventListener('dragleave', () => {
+            fileLabel.style.background = '#f8f9fa';
+            fileLabel.style.borderColor = '#1d2671';
+        });
+
+        fileLabel.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileLabel.style.background = '#f8f9fa';
+            fileLabel.style.borderColor = '#1d2671';
+            
+            if (e.dataTransfer.files) {
+                fileInput.files = e.dataTransfer.files;
+                updateFileName(fileInput);
+            }
+        });
+    }
+</script>
+
+<!-- AJAX for Category Selection -->
+<script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+<script>
+    $("#programming").change(function () {
+        var url = $("#indexForm").attr("data-courses-url");
+        var programmingId = $(this).val();
+
+        $.ajax({
+            url: url,
+            data: {
+                'programming': programmingId
+            },
+            success: function (data) {
+                $("#courses").html(data);
+            },
+            error: function() {
+                console.error('Error loading sub-categories');
+            }
+        });
+    });
+
+    $("#programming1").change(function () {
+        var url = $("#indexForm").attr("data-courses-url1");
+        var programmingId = $(this).val();
+
+        $.ajax({
+            url: url,
+            data: {
+                'programming': programmingId
+            },
+            success: function (data) {
+                $("#courses1").html(data);
+            },
+            error: function() {
+                console.error('Error loading session times');
+            }
+        });
+    });
+</script>
+
+{% endblock %}

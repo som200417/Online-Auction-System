@@ -1,0 +1,274 @@
+{% extends 'navigation.html' %}
+{% load static %}
+
+{% block body %}
+<style>
+    body {
+        background-color: #f4f4f4;
+    }
+
+    .product-card {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e0e0e0;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow: hidden;
+        height: 100%;
+    }
+
+    .product-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .product-image-wrapper {
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .product-image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .product-info {
+        padding: 16px;
+    }
+
+    .product-name {
+        color: #1d2671;
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+        line-height: 1.4;
+    }
+
+    .product-price {
+        color: #c33764;
+        font-weight: 700;
+        font-size: 1.3rem;
+        margin-bottom: 12px;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .status-active {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        color: white;
+    }
+
+    .status-done {
+        background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+        color: white;
+    }
+
+    .time-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, #f39c12 0%, #f1c40f 100%);
+        color: white;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-bottom: 12px;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 8px;
+    }
+
+    .action-buttons .btn {
+        flex: 1;
+        font-weight: 600;
+        padding: 10px 12px;
+        border: none;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+    }
+
+    .action-buttons .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .page-title {
+        text-align: center;
+        padding-top: 40px;
+        margin-bottom: 30px;
+    }
+
+    .page-title h2 {
+        font-weight: 700;
+        font-size: 2rem;
+        color: #1d2671;
+        font-family: 'Segoe UI', sans-serif;
+        margin-bottom: 10px;
+    }
+
+    .message-error {
+        color: #c33764;
+        font-weight: 600;
+        font-size: 1.1rem;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .empty-state i {
+        font-size: 64px;
+        color: #ccc;
+        margin-bottom: 20px;
+    }
+
+    .empty-state p {
+        color: #999;
+        font-size: 1.1rem;
+    }
+</style>
+
+<!-- Messages -->
+{% if messages %}
+    <div class="alert-container" style="position: fixed; top: 80px; right: 20px; z-index: 9999; max-width: 400px;">
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<div class="container-fluid" style="background-color: #f4f4f4; min-height: 100vh; padding-bottom: 50px;">
+    <!-- Page Title -->
+    <div class="page-title">
+        <h2>
+            <i class="fas fa-gavel me-2"></i>All Accepted Products
+        </h2>
+        {% if message1 %}
+            <p class="message-error">{{ message1 }}</p>
+        {% endif %}
+    </div>
+
+    <hr style="margin-bottom: 40px;">
+
+    <!-- Products Grid -->
+    <div class="container">
+        <div class="row">
+            {% for j in pro %}
+                {% if j.product.status.status == 'Accept' or j.product.status.status == 'Done' %}
+                    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                        <div class="product-card">
+                            <!-- Image Section -->
+                            <div class="product-image-wrapper">
+                                {% if j.product.images %}
+                                    <img src="{{ j.product.images.url }}" alt="{{ j.product.name }}">
+                                {% else %}
+                                    <div style="text-align: center; color: #999;">
+                                        <i class="fas fa-image" style="font-size: 48px;"></i>
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Info Section -->
+                            <div class="product-info">
+                                <!-- Session Time Badge -->
+                                {% if j.product.session.time %}
+                                    <div class="time-badge">
+                                        <i class="fas fa-clock me-1"></i>{{ j.product.session.time }}
+                                    </div>
+                                {% endif %}
+
+                                <!-- Product Name -->
+                                <div class="product-name">{{ j.product.name|truncatewords:6 }}</div>
+
+                                <!-- Status Badge -->
+                                {% if j.product.status.status == 'Accept' %}
+                                    <span class="status-badge status-active">
+                                        <i class="fas fa-check-circle me-1"></i>Active
+                                    </span>
+                                {% elif j.product.status.status == 'Done' %}
+                                    <span class="status-badge status-done">
+                                        <i class="fas fa-check-double me-1"></i>Completed
+                                    </span>
+                                {% endif %}
+
+                                <!-- Price -->
+                                <div class="product-price">
+                                    ₹{{ j.product.min_price }}
+                                </div>
+
+                                <!-- Category (if available) -->
+                                {% if j.product.category %}
+                                    <div style="font-size: 0.85rem; color: #666; margin-bottom: 12px;">
+                                        <i class="fas fa-tag me-1"></i>{{ j.product.category.name }}
+                                    </div>
+                                {% endif %}
+
+                                <!-- Action Buttons -->
+                                <div class="action-buttons">
+                                    {% if j.product.status.status != 'Done' %}
+                                        <!-- Participated Users Button -->
+                                        <a href="{% url 'participated_user' j.id %}" class="btn btn-primary">
+                                            <i class="fas fa-users me-1"></i>Participated
+                                        </a>
+                                    {% else %}
+                                        <!-- Winner Button -->
+                                        <a href="{% url 'winner1' j.product.id %}" class="btn btn-success">
+                                            <i class="fas fa-crown me-1"></i>Winner
+                                        </a>
+                                    {% endif %}
+
+                                    <!-- View Details Button -->
+                                    <a href="{% url 'product_detail' j.product.id %}" class="btn btn-outline-primary">
+                                        <i class="fas fa-eye me-1"></i>View
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            {% empty %}
+                <div class="col-md-12">
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p><strong>No accepted products found yet.</strong></p>
+                        <p style="color: #ccc;">Products will appear here once they are accepted.</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<script>
+// Auto-hide messages after 5 seconds
+document.addEventListener('DOMContentLoaded', function() {
+    const alerts = document.querySelectorAll('.alert');
+    alerts.forEach(function(alert) {
+        setTimeout(function() {
+            const bsAlert = new bootstrap.Alert(alert);
+            bsAlert.close();
+        }, 3000);
+    });
+});
+</script>
+
+{% endblock %}

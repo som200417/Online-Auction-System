@@ -1,0 +1,63 @@
+{% extends 'navigation3.html' %}
+{% block body1 %}
+{% load static %}
+{% if messages %}
+    <div class="alert-container">
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+<style>
+    body {
+        background-color:  #f4f4f4; /* Soft Light Gray */
+    }
+    .container {
+        background: white; /* Keep the form background white for contrast */
+        border-radius: 8px; /* Rounded corners for a softer look */
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+        padding: 20px; /* Padding for inner spacing */
+        margin-top: 20px; /* Space above the container */
+    }
+    h2 {
+        font-weight: bold;
+        font-family: 'Monotype Corsiva';
+        color: #E6120E;
+        margin-top: 20px;
+    }
+    .btn-primary {
+        width: 40%;
+        margin-bottom: 5%;
+    }
+</style>
+
+<div class="container">
+    <h2 align="center">Add Category</h2>
+    <hr>
+
+    <div align="left" class="container-fluid" style="width:70%; margin-top:5%">
+        <form method="post" action="" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-row">
+                <div class="mb-3 col-md-12">
+                    <label for="exampleInputPassword1">Category Name</label>
+                    <input type="text" class="form-control" placeholder="Enter Category" id="exampleInputPassword1" name="cat">
+                </div>
+            </div>
+
+            <div align="center">
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if error %}
+<script>
+    alert('1 Category Added Successfully');
+    window.location = "{% url 'view_category' %}";
+</script>
+{% endif %}
+{% endblock %}
